@@ -28,8 +28,8 @@
     <div class="max-w-5xl mx-auto space-y-6">
         
         <!-- 頂部標題與分頁切換 -->
-        <header class="flex flex-col md:flex-row justify-between items-center gap-4 bg-white/85 border border-stone-200/80 p-5 md:p-6 rounded-3xl shadow-xl backdrop-blur-md">
-            <div class="flex items-center justify-between w-full md:w-auto gap-3">
+        <header class="flex flex-col lg:flex-row justify-between items-center gap-4 bg-white/85 border border-stone-200/80 p-5 md:p-6 rounded-3xl shadow-xl backdrop-blur-md">
+            <div class="flex items-center justify-between w-full lg:w-auto gap-3">
                 <div class="flex items-center space-x-3.5">
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-700 via-amber-600 to-yellow-600 flex items-center justify-center text-2xl text-white shadow-lg shadow-amber-900/10 shrink-0">
                         🀄
@@ -44,30 +44,50 @@
                 </button>
             </div>
 
-            <div class="flex flex-wrap justify-center bg-stone-200/70 border border-stone-300/60 rounded-2xl p-1.5 shadow-inner gap-1.5">
-                <button type="button" onclick="switchTab('rank')" id="tabRank" class="px-3 py-2 text-xs font-bold rounded-xl transition-all bg-amber-700 text-white shadow-md">🏆 總排行榜</button>
-                <button type="button" onclick="switchTab('insights')" id="tabInsights" class="px-3 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50">📈 俱樂部洞察</button>
-                <button type="button" onclick="switchTab('monthly')" id="tabMonthly" class="px-3 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50">📅 月排行榜</button>
-                <button type="button" onclick="switchTab('history')" id="tabHistory" class="px-3 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50">📜 牌局明細</button>
-                <button type="button" onclick="switchTab('friends')" id="tabFriends" class="px-3 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50">👥 牌友管理</button>
-                <button type="button" onclick="switchTab('groups')" id="tabGroups" class="px-3 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50">👥 常用群組</button>
+            <div class="flex flex-wrap justify-center bg-stone-200/70 border border-stone-300/60 rounded-2xl p-1.5 shadow-inner gap-1">
+                <button type="button" onclick="switchTab('rank')" id="tabRank" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all bg-amber-700 text-white shadow-md whitespace-nowrap">🏆 總排行榜</button>
+                <button type="button" onclick="switchTab('insights')" id="tabInsights" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📈 俱樂部洞察</button>
+                <button type="button" onclick="switchTab('monthly')" id="tabMonthly" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📅 月排行榜</button>
+                <button type="button" onclick="switchTab('history')" id="tabHistory" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📜 牌局明細</button>
+                <button type="button" onclick="switchTab('friends')" id="tabFriends" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">👥 牌友管理</button>
+                <button type="button" onclick="switchTab('groups')" id="tabGroups" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">👥 常用群組</button>
             </div>
         </header>
 
         <!-- ==================== 分頁一：總戰績排行榜 ==================== -->
         <div id="pageRank" class="space-y-6">
-            <div id="mvpBanner" class="bg-gradient-to-r from-amber-50/90 via-white to-orange-50/90 border border-amber-200 rounded-3xl p-6 shadow-xl backdrop-blur-md flex items-center justify-between relative overflow-hidden hidden">
-                <div class="absolute -right-6 -bottom-6 text-9xl text-amber-900/5 pointer-events-none font-black select-none">MVP</div>
-                <div class="flex items-center space-x-4 relative z-10">
-                    <div class="w-14 h-14 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-3xl shadow-inner">👑</div>
-                    <div>
-                        <div class="text-xs text-amber-800 font-bold tracking-widest uppercase">總榜常勝軍 (表現最佳 MVP)</div>
-                        <div id="mvpName" class="text-xl md:text-2xl font-black text-stone-900 mt-0.5 tracking-wide">-</div>
+            <!-- F：MVP 雙欄戰況中心 -->
+            <div id="mvpBanner" class="bg-gradient-to-r from-amber-50/95 via-white to-orange-50/95 border border-amber-200 rounded-3xl p-5 md:p-6 shadow-xl backdrop-blur-md relative overflow-hidden hidden">
+                <div class="absolute -right-4 -bottom-6 text-8xl md:text-9xl text-amber-900/5 pointer-events-none font-black select-none">MVP</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 relative z-10 items-center">
+                    <!-- 左欄：現任牌桌霸主＋局勢點評 -->
+                    <div class="flex items-start space-x-4 md:border-r md:border-amber-200/80 md:pr-5">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-100 to-yellow-100 border border-amber-300 flex items-center justify-center text-3xl shadow-inner shrink-0">👑</div>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-xs text-amber-800 font-bold tracking-widest uppercase">現任牌桌霸主 (總榜領跑王)</div>
+                            <div id="mvpName" class="text-xl md:text-2xl font-black text-stone-900 mt-0.5 tracking-wide truncate">-</div>
+                            <div id="mvpRate" class="text-sm font-black text-amber-700 mt-0.5">-</div>
+                            <div id="situationCommentary" class="mt-2.5 text-xs text-stone-700 bg-white/85 border border-amber-200/80 rounded-xl px-3 py-2 font-medium leading-relaxed">
+                                📣 局勢統計中...
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="text-right relative z-10">
-                    <div id="mvpRate" class="text-2xl md:text-3xl font-black text-amber-700">-</div>
-                    <div class="text-xs text-stone-500 font-semibold tracking-wider">綜合勝率</div>
+
+                    <!-- 右欄：追擊榜與最新單場亮點 -->
+                    <div class="space-y-2">
+                        <div class="text-xs font-bold text-stone-600 uppercase tracking-wider flex items-center gap-1.5">
+                            <span>🔥</span> 追擊榜與最新單場戰報
+                        </div>
+                        <div id="runnerUp2Box" class="bg-white/85 border border-stone-200/90 rounded-xl px-3.5 py-2 text-xs flex justify-between items-center gap-2">
+                            <span class="text-stone-400">🥈 第 2 名資料載入中...</span>
+                        </div>
+                        <div id="runnerUp3Box" class="bg-white/85 border border-stone-200/90 rounded-xl px-3.5 py-2 text-xs flex justify-between items-center gap-2">
+                            <span class="text-stone-400">🥉 第 3 名資料載入中...</span>
+                        </div>
+                        <div id="latestHotPlayerBox" class="bg-amber-100/60 border border-amber-200/80 rounded-xl px-3.5 py-2 text-xs text-amber-900 font-semibold">
+                            ⚡ 最新一場戰報載入中...
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -111,20 +131,23 @@
                             <span id="settlementText">請輸入分數以預覽每人台費分攤</span>
                         </div>
 
-                        <button type="submit" id="submitBtn" class="w-full mt-2 bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700 text-white font-bold py-3.5 rounded-2xl transition-all shadow-lg shadow-amber-900/20 text-sm active:scale-[0.98]">
+                        <button type="submit" id="submitBtn" class="w-full mt-2 bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700 text-white font-bold py-3.5 rounded-2xl transition-all shadow-lg shadow-amber-900/20 text-sm active:scale-[0.98] disabled:opacity-60">
                             新增戰績並存入雲端
                         </button>
                     </form>
                 </div>
 
-                <!-- 右側：總排行榜 -->
+                <!-- 右側：總排行榜（E：表格內前三名高亮＋頭銜徽章） -->
                 <div class="md:col-span-2 space-y-6 flex flex-col">
                     <div class="bg-white/85 border border-stone-200/80 rounded-3xl shadow-xl backdrop-blur-md flex flex-col overflow-hidden">
                         <div class="p-5 md:p-6 border-b border-stone-200 flex justify-between items-center bg-stone-50/50">
-                            <h2 class="text-base font-bold text-amber-800 flex items-center gap-2">
-                                <span class="p-1.5 bg-amber-100 rounded-xl border border-amber-200">🏆</span> 總累積戰績排行榜
-                            </h2>
-                            <button type="button" onclick="loadData()" class="text-xs font-semibold bg-stone-200/80 hover:bg-stone-300 text-stone-700 px-4 py-2.5 rounded-xl border border-stone-300 transition-all flex items-center gap-1.5 active:scale-95 shadow-sm">
+                            <div>
+                                <h2 class="text-base font-bold text-amber-800 flex items-center gap-2">
+                                    <span class="p-1.5 bg-amber-100 rounded-xl border border-amber-200">🏆</span> 總累積戰績排行榜
+                                </h2>
+                                <p class="text-[11px] text-stone-500 mt-1">點擊任一位牌友列，可查看個人戰績與宿敵／肥羊分析</p>
+                            </div>
+                            <button type="button" onclick="loadData()" class="text-xs font-semibold bg-stone-200/80 hover:bg-stone-300 text-stone-700 px-4 py-2.5 rounded-xl border border-stone-300 transition-all flex items-center gap-1.5 active:scale-95 shadow-sm shrink-0">
                                 <span>🔄</span> 重新整理
                             </button>
                         </div>
@@ -136,11 +159,11 @@
                             <table class="w-full text-left border-collapse hidden" id="rankTable">
                                 <thead>
                                     <tr class="border-b border-stone-200 text-stone-500 text-xs uppercase tracking-wider">
-                                        <th class="py-3 px-4 font-bold">排名</th>
-                                        <th class="py-3 px-4 font-bold">牌友 (點擊看個人明細)</th>
-                                        <th class="py-3 px-4 font-bold text-center">總場次</th>
-                                        <th class="py-3 px-4 font-bold text-center">勝率</th>
-                                        <th class="py-3 px-4 font-bold text-right">累積得分</th>
+                                        <th class="py-3 px-3 md:px-4 font-bold">排名</th>
+                                        <th class="py-3 px-3 md:px-4 font-bold">牌友 (點擊看個人明細)</th>
+                                        <th class="py-3 px-3 md:px-4 font-bold text-center">總場次</th>
+                                        <th class="py-3 px-3 md:px-4 font-bold text-center">勝率</th>
+                                        <th class="py-3 px-3 md:px-4 font-bold text-right">累積得分</th>
                                     </tr>
                                 </thead>
                                 <tbody id="leaderboardBody" class="divide-y divide-stone-100 text-sm"></tbody>
@@ -314,12 +337,37 @@
             </div>
         </div>
 
-        <!-- ==================== 分頁四：牌局明細 ==================== -->
+        <!-- ==================== 分頁四：牌局明細（含快速篩選） ==================== -->
         <div id="pageHistory" class="space-y-6 hidden">
-            <div class="bg-white/85 border border-stone-200/80 rounded-3xl shadow-xl backdrop-blur-md overflow-hidden p-5 md:p-6">
-                <h2 class="text-base font-bold text-amber-800 flex items-center gap-2 mb-4">
-                    <span class="p-1.5 bg-amber-100 rounded-xl border border-amber-200">📜</span> 歷史牌局明細與管理
-                </h2>
+            <div class="bg-white/85 border border-stone-200/80 rounded-3xl shadow-xl backdrop-blur-md overflow-hidden p-5 md:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="text-base font-bold text-amber-800 flex items-center gap-2">
+                        <span class="p-1.5 bg-amber-100 rounded-xl border border-amber-200">📜</span> 歷史牌局明細與管理
+                    </h2>
+                    <span id="historyCountBadge" class="text-xs font-bold bg-amber-50 text-amber-800 px-3 py-1 rounded-full border border-amber-200 self-start sm:self-auto">
+                        共顯示 0 場牌局
+                    </span>
+                </div>
+
+                <!-- 快速篩選工具列 -->
+                <div class="bg-stone-50/90 border border-stone-200 rounded-2xl p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
+                    <div>
+                        <select id="historyFilterPlayer" onchange="renderHistoryTable()" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 focus:outline-none focus:border-amber-600">
+                            <option value="">👤 全部牌友</option>
+                        </select>
+                    </div>
+                    <div>
+                        <select id="historyFilterLocation" onchange="renderHistoryTable()" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 focus:outline-none focus:border-amber-600">
+                            <option value="">📍 全部地點</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button type="button" onclick="resetHistoryFilters()" class="w-full bg-stone-200/80 hover:bg-stone-300 text-stone-700 font-bold py-2 px-3 rounded-xl text-xs transition-all active:scale-95">
+                            ↺ 重置篩選
+                        </button>
+                    </div>
+                </div>
+
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-sm">
                         <thead>
@@ -348,7 +396,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-stone-600 mb-1.5">專屬綽號</label>
-                        <input type="text" id="friendNickname" placeholder="例如：二頭肌" class="w-full bg-stone-50 border border-stone-300 rounded-2xl px-4 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-amber-600 shadow-inner" required>
+                        <input type="text" id="friendNickname" placeholder="例如：小頭" class="w-full bg-stone-50 border border-stone-300 rounded-2xl px-4 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-amber-600 shadow-inner" required>
                     </div>
                     <button type="submit" id="friendSubmitBtn" class="w-full bg-gradient-to-r from-amber-700 to-amber-600 text-white font-bold py-3.5 rounded-2xl transition-all shadow-lg text-sm">儲存牌友至雲端</button>
                 </form>
@@ -889,19 +937,19 @@
                 const pageEl = document.getElementById(page);
                 const btnEl = document.getElementById(btn);
                 if (pageEl) pageEl.classList.add('hidden');
-                if (btnEl) btnEl.className = "px-3 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50";
+                if (btnEl) btnEl.className = "px-2.5 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap";
             });
             const target = TAB_MAP[tab];
             if (!target) return;
             const targetPage = document.getElementById(target.page);
             const targetBtn = document.getElementById(target.btn);
             if (targetPage) targetPage.classList.remove('hidden');
-            if (targetBtn) targetBtn.className = "px-3 py-2 text-xs font-bold rounded-xl transition-all bg-amber-700 text-white shadow-md";
+            if (targetBtn) targetBtn.className = "px-2.5 py-2 text-xs font-bold rounded-xl transition-all bg-amber-700 text-white shadow-md whitespace-nowrap";
 
             if (tab === 'rank') { updatePlayerSelects(); }
             if (tab === 'insights') { renderLegends(); renderStreakWall(); renderHistoryMonthlyChampions(); renderFeeStatistics(); updateMatchupDropdowns(); }
             if (tab === 'monthly') { renderMonthlyLeaderboard(); }
-            if (tab === 'history') { renderHistoryTable(); }
+            if (tab === 'history') { populateHistoryFilters(); renderHistoryTable(); }
             if (tab === 'friends') { renderFriendsTable(); }
             if (tab === 'groups') { renderGroupsTable(); updateGroupMemberDropdowns(); }
         }
@@ -933,6 +981,7 @@
                 renderHistoryMonthlyChampions();
                 updateMatchupDropdowns();
                 renderMonthlyLeaderboard();
+                populateHistoryFilters();
                 renderHistoryTable();
                 renderFriendsTable();
                 renderGroupsTable();
@@ -944,6 +993,11 @@
                 console.error('讀取雲端資料失敗:', error);
                 loading.innerHTML = `<div class="text-rose-600 font-semibold mb-2">⚠️ 無法順利連接至 Google 雲端</div><button type="button" onclick="loadData()" class="px-4 py-2 bg-amber-700 text-white text-xs rounded-xl">重新嘗試載入</button>`;
             }
+        }
+
+        function formatSignedScore(num) {
+            const n = Number(num) || 0;
+            return n > 0 ? `+${n}` : `${n}`;
         }
 
         function renderLeaderboard() {
@@ -965,26 +1019,81 @@
                 return ((b.wins+1)/(b.totalGames+2)) - ((a.wins+1)/(a.totalGames+2));
             });
 
-            let mvp = null;
-            let highestScore = -999999;
-            Object.entries(stats).forEach(([pureName, data]) => {
-                if (data.totalGames >= 2 && data.totalScore > highestScore) {
-                    highestScore = data.totalScore;
-                    mvp = { name: getLatestDisplayName(pureName), rate: Math.round((data.wins/data.totalGames)*100), totalGames: data.totalGames };
+            // 找出最新一場單場贏最多分的人
+            let latestHotText = '⚡ 尚無近期對戰紀錄';
+            if (games.length > 0) {
+                const sortedGamesDesc = [...games].sort((a, b) => {
+                    const ta = new Date(a.timestamp || 0).getTime();
+                    const tb = new Date(b.timestamp || 0).getTime();
+                    if (ta !== tb) return tb - ta;
+                    return String(b.gameId || '').localeCompare(String(a.gameId || ''));
+                });
+                const latestGame = sortedGamesDesc[0];
+                if (latestGame && latestGame.scores) {
+                    let topLatestPure = '';
+                    let topLatestScore = -999999;
+                    Object.entries(latestGame.scores).forEach(([fullName, score]) => {
+                        const s = Number(score);
+                        if (s > topLatestScore) {
+                            topLatestScore = s;
+                            topLatestPure = getPureName(fullName);
+                        }
+                    });
+                    if (topLatestPure) {
+                        latestHotText = `⚡ 最新一場（${latestGame.timestamp}）最大贏家：${getLatestDisplayName(topLatestPure)}（${formatSignedScore(topLatestScore)} 分）`;
+                    }
                 }
-            });
-            if (!mvp && sorted.length > 0) {
-                const [topName, topData] = sorted[0];
-                mvp = { name: getLatestDisplayName(topName), rate: Math.round((topData.wins/topData.totalGames)*100), totalGames: topData.totalGames };
             }
 
+            // F：更新頂部 MVP 雙欄戰況中心
             const banner = document.getElementById('mvpBanner');
-            if (banner && mvp) {
-                document.getElementById('mvpName').innerText = mvp.name;
-                document.getElementById('mvpRate').innerText = `${mvp.rate}% (場次: ${mvp.totalGames})`;
+            if (banner && sorted.length > 0) {
+                const [firstPure, firstData] = sorted[0];
+                const firstDisp = getLatestDisplayName(firstPure);
+                const firstRate = firstData.totalGames ? Math.round((firstData.wins / firstData.totalGames) * 100) : 0;
+
+                document.getElementById('mvpName').innerText = firstDisp;
+                document.getElementById('mvpRate').innerText = `${formatSignedScore(firstData.totalScore)} 分 ｜ 勝率 ${firstRate}% (${firstData.totalGames} 場)`;
+
+                const commentaryEl = document.getElementById('situationCommentary');
+                const r2El = document.getElementById('runnerUp2Box');
+                const r3El = document.getElementById('runnerUp3Box');
+                const latestEl = document.getElementById('latestHotPlayerBox');
+
+                if (sorted.length >= 2) {
+                    const [secondPure, secondData] = sorted[1];
+                    const secondDisp = getLatestDisplayName(secondPure);
+                    const gap2 = firstData.totalScore - secondData.totalScore;
+                    const status2 = secondData.totalScore > 0
+                        ? `<span class="text-amber-700 font-bold">差 ${gap2} 分追上</span>`
+                        : `<span class="text-rose-700 font-bold">目前倒貼中 (差 ${gap2} 分)</span>`;
+
+                    r2El.innerHTML = `<span class="font-bold text-stone-800 truncate">🥈 #2 ${secondDisp}</span><span class="shrink-0"><strong class="${secondData.totalScore >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${formatSignedScore(secondData.totalScore)} 分</strong>・${status2}</span>`;
+                    commentaryEl.innerHTML = `📣 <strong>局勢點評：</strong>${firstDisp} 目前領先第 2 名 <strong>${gap2} 分</strong>；距離百位門檻還差最後衝刺！`;
+                } else {
+                    r2El.innerHTML = `<span class="text-stone-400">🥈 尚無第 2 名追擊者</span>`;
+                    commentaryEl.innerHTML = `📣 <strong>局勢點評：</strong>${firstDisp} 目前獨佔榜首位置！`;
+                }
+
+                if (sorted.length >= 3) {
+                    const [thirdPure, thirdData] = sorted[2];
+                    const thirdDisp = getLatestDisplayName(thirdPure);
+                    const gap3 = firstData.totalScore - thirdData.totalScore;
+                    const status3 = thirdData.totalScore > 0
+                        ? `<span class="text-stone-600 font-semibold">落後 ${gap3} 分</span>`
+                        : `<span class="text-rose-700 font-semibold">分母掙扎中</span>`;
+                    r3El.innerHTML = `<span class="font-bold text-stone-800 truncate">🥉 #3 ${thirdDisp}</span><span class="shrink-0"><strong class="${thirdData.totalScore >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${formatSignedScore(thirdData.totalScore)} 分</strong>・${status3}</span>`;
+                } else {
+                    r3El.innerHTML = `<span class="text-stone-400">🥉 尚無第 3 名追擊者</span>`;
+                }
+
+                if (latestEl) latestEl.innerText = latestHotText;
                 banner.classList.remove('hidden');
+            } else if (banner) {
+                banner.classList.add('hidden');
             }
 
+            // E：表格內前三名高亮＋頭銜徽章
             const tbody = document.getElementById('leaderboardBody');
             if (!tbody) return;
             tbody.innerHTML = '';
@@ -995,18 +1104,40 @@
 
             sorted.forEach(([pureName, data], idx) => {
                 const winRate = data.totalGames ? Math.round((data.wins / data.totalGames) * 100) : 0;
-                const scoreClass = data.totalScore >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold';
-                const scoreText = data.totalScore > 0 ? `+${data.totalScore}` : data.totalScore;
-                const rankBadge = idx === 0 ? 'text-amber-600 font-black' : idx === 1 ? 'text-stone-500 font-bold' : idx === 2 ? 'text-amber-800 font-bold' : 'text-stone-400';
+                const scoreClass = data.totalScore >= 0 ? 'text-emerald-700 font-black' : 'text-rose-700 font-black';
+                const scoreText = formatSignedScore(data.totalScore);
                 const safePureName = String(pureName).replace(/'/g, "\\'");
+                const isLastNegative = sorted.length >= 4 && idx === sorted.length - 1 && data.totalScore < 0;
+
+                let rowClass = 'hover:bg-stone-50/80 transition-colors cursor-pointer';
+                let rankDisplay = `<span class="text-stone-400 font-semibold">#${idx + 1}</span>`;
+                let titleBadge = '';
+
+                if (idx === 0) {
+                    rowClass = 'bg-gradient-to-r from-amber-50/90 via-yellow-50/60 to-amber-50/40 hover:from-amber-100/70 transition-colors cursor-pointer';
+                    rankDisplay = `<span class="inline-flex items-center gap-1 text-amber-700 font-black">🥇 1</span>`;
+                    titleBadge = `<span class="ml-1.5 inline-block text-[10px] bg-amber-600 text-white px-2 py-0.5 rounded-full font-bold align-middle shadow-sm">👑 牌桌霸主</span>`;
+                } else if (idx === 1) {
+                    rowClass = 'bg-gradient-to-r from-stone-100/90 via-slate-50/60 to-transparent hover:bg-stone-200/50 transition-colors cursor-pointer';
+                    rankDisplay = `<span class="inline-flex items-center gap-1 text-stone-600 font-black">🥈 2</span>`;
+                    titleBadge = `<span class="ml-1.5 inline-block text-[10px] bg-stone-600 text-white px-2 py-0.5 rounded-full font-bold align-middle">⚔️ 穩健追擊</span>`;
+                } else if (idx === 2) {
+                    rowClass = 'bg-gradient-to-r from-orange-50/80 via-amber-50/30 to-transparent hover:bg-orange-100/40 transition-colors cursor-pointer';
+                    rankDisplay = `<span class="inline-flex items-center gap-1 text-amber-800 font-black">🥉 3</span>`;
+                    titleBadge = `<span class="ml-1.5 inline-block text-[10px] bg-amber-800 text-white px-2 py-0.5 rounded-full font-bold align-middle">⚡ 黑馬攪局</span>`;
+                } else if (isLastNegative) {
+                    titleBadge = `<span class="ml-1.5 inline-block text-[10px] bg-rose-100 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-full font-bold align-middle">🩹 分母擔當</span>`;
+                }
                 
                 tbody.innerHTML += `
-                    <tr class="hover:bg-stone-50/80 transition-colors cursor-pointer" onclick="openPlayerModal('${safePureName}')">
-                        <td class="py-4 px-4 font-semibold ${rankBadge}">#${idx + 1}</td>
-                        <td class="py-4 px-4 font-semibold text-amber-800 underline decoration-amber-300">${getLatestDisplayName(pureName)}</td>
-                        <td class="py-4 px-4 text-center text-stone-600">${data.totalGames}</td>
-                        <td class="py-4 px-4 text-center text-stone-600">${winRate}%</td>
-                        <td class="py-4 px-4 text-right ${scoreClass}">${scoreText}</td>
+                    <tr class="${rowClass}" onclick="openPlayerModal('${safePureName}')">
+                        <td class="py-4 px-3 md:px-4 whitespace-nowrap">${rankDisplay}</td>
+                        <td class="py-4 px-3 md:px-4 font-semibold text-amber-900">
+                            <span class="underline decoration-amber-300">${getLatestDisplayName(pureName)}</span>${titleBadge}
+                        </td>
+                        <td class="py-4 px-3 md:px-4 text-center text-stone-600">${data.totalGames}</td>
+                        <td class="py-4 px-3 md:px-4 text-center text-stone-600">${winRate}%</td>
+                        <td class="py-4 px-3 md:px-4 text-right ${scoreClass}">${scoreText}</td>
                     </tr>`;
             });
         }
@@ -1531,28 +1662,100 @@
             });
         }
 
+        function populateHistoryFilters() {
+            const playerSelect = document.getElementById('historyFilterPlayer');
+            const locSelect = document.getElementById('historyFilterLocation');
+            if (!playerSelect || !locSelect) return;
+
+            const prevPlayer = playerSelect.value;
+            const prevLoc = locSelect.value;
+
+            const pureSet = new Set();
+            friendsData.forEach(f => { if (f.name) pureSet.add(f.name); });
+            games.forEach(g => {
+                if (g.scores) {
+                    Object.keys(g.scores).forEach(k => {
+                        const p = getPureName(k);
+                        if (p) pureSet.add(p);
+                    });
+                }
+            });
+
+            let pHtml = '<option value="">👤 全部牌友</option>';
+            Array.from(pureSet).forEach(pure => {
+                pHtml += `<option value="${pure}">${getLatestDisplayName(pure)}</option>`;
+            });
+            playerSelect.innerHTML = pHtml;
+            if (prevPlayer && pureSet.has(prevPlayer)) playerSelect.value = prevPlayer;
+
+            const locSet = new Set();
+            games.forEach(g => {
+                if (g.location && String(g.location).trim()) locSet.add(String(g.location).trim());
+            });
+            let lHtml = '<option value="">📍 全部地點</option>';
+            Array.from(locSet).forEach(loc => {
+                lHtml += `<option value="${loc}">${loc}</option>`;
+            });
+            locSelect.innerHTML = lHtml;
+            if (prevLoc && locSet.has(prevLoc)) locSelect.value = prevLoc;
+        }
+
+        function resetHistoryFilters() {
+            const pSel = document.getElementById('historyFilterPlayer');
+            const lSel = document.getElementById('historyFilterLocation');
+            if (pSel) pSel.value = '';
+            if (lSel) lSel.value = '';
+            renderHistoryTable();
+        }
+
         function renderHistoryTable() {
             const hTable = document.getElementById('historyTableBody');
+            const countBadge = document.getElementById('historyCountBadge');
             if (!hTable) return;
+
+            const filterPlayer = document.getElementById('historyFilterPlayer')?.value || '';
+            const filterLocation = document.getElementById('historyFilterLocation')?.value || '';
+
+            const filteredGames = games.filter(g => {
+                if (filterLocation && String(g.location || '').trim() !== filterLocation) {
+                    return false;
+                }
+                if (filterPlayer) {
+                    if (!g.scores) return false;
+                    const participants = Object.keys(g.scores).map(k => getPureName(k));
+                    if (!participants.includes(filterPlayer)) return false;
+                }
+                return true;
+            });
+
+            if (countBadge) {
+                countBadge.innerText = `共顯示 ${filteredGames.length} 場牌局`;
+            }
+
             hTable.innerHTML = '';
-            if (games.length === 0) {
-                hTable.innerHTML = `<tr><td colspan="3" class="text-center py-10 text-stone-400">尚無歷史牌局</td></tr>`;
+            if (filteredGames.length === 0) {
+                hTable.innerHTML = `<tr><td colspan="3" class="text-center py-10 text-stone-400">查無符合條件的歷史牌局</td></tr>`;
                 return;
             }
-            const sortedGames = [...games].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            const sortedGames = [...filteredGames].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
             sortedGames.forEach((g) => {
                 const gameId = g.gameId;
                 let scoresHtml = '';
                 if (g.scores) {
                     Object.entries(g.scores).forEach(([fullName, pScore]) => {
-                        const disp = getLatestDisplayName(getPureName(fullName));
+                        const pure = getPureName(fullName);
+                        const disp = getLatestDisplayName(pure);
                         const sText = Number(pScore) > 0 ? `+${pScore}` : pScore;
-                        scoresHtml += `<span class="inline-block bg-stone-100 border border-stone-200 px-2 py-1 rounded-lg mr-2 mb-1 text-xs"><strong>${disp}:</strong> <span class="${Number(pScore)>=0?'text-emerald-700':'text-rose-700'} font-bold">${sText}</span></span>`;
+                        const highlightClass = filterPlayer && pure === filterPlayer
+                            ? 'bg-amber-100/90 border-amber-300 ring-1 ring-amber-300'
+                            : 'bg-stone-100 border-stone-200';
+                        scoresHtml += `<span class="inline-block ${highlightClass} border px-2 py-1 rounded-lg mr-2 mb-1 text-xs"><strong>${disp}:</strong> <span class="${Number(pScore)>=0?'text-emerald-700':'text-rose-700'} font-bold">${sText}</span></span>`;
                     });
                 }
                 hTable.innerHTML += `
                     <tr class="hover:bg-stone-50/80">
-                        <td class="py-3.5 px-4"><div class="font-bold">${g.timestamp}</div><div class="text-xs text-stone-500">${g.location}</div>${g.tableFee?`<div class="text-xs text-amber-700 font-semibold">$${g.tableFee}</div>`:''}</td>
+                        <td class="py-3.5 px-4"><div class="font-bold">${g.timestamp}</div><div class="text-xs text-stone-500">${g.location}</div>${Number(g.tableFee) > 0 ? `<div class="text-xs text-amber-700 font-semibold">$${g.tableFee}</div>` : ''}</td>
                         <td class="py-3.5 px-4">${scoresHtml}</td>
                         <td class="py-3.5 px-4 text-right whitespace-nowrap"><button type="button" onclick="openEditModal('${gameId}')" class="text-xs bg-amber-50 text-amber-800 px-3 py-1.5 rounded-xl border border-amber-200 mr-1">修改</button><button type="button" onclick="deleteGame('${gameId}')" class="text-xs bg-rose-50 text-rose-700 px-3 py-1.5 rounded-xl border border-rose-200">刪除</button></td>
                     </tr>`;
@@ -1597,9 +1800,9 @@
                         tableFee: newTableFee
                     })
                 });
-                alert('牌局明細已送出更新！');
+                alert('牌局明細已送出更新（約 2～3 秒完成雲端同步）！');
                 closeEditModal();
-                setTimeout(loadData, 2000);
+                setTimeout(loadData, 2200);
             } catch (error) {
                 console.error('更新失敗:', error);
                 alert('更新失敗，請檢查網路連線');
@@ -1614,8 +1817,8 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ type: "DELETE_GAME", gameId: gameId })
                     });
-                    alert('牌局已送出刪除！');
-                    setTimeout(loadData, 2000);
+                    alert('牌局已送出刪除（約 2～3 秒完成雲端同步）！');
+                    setTimeout(loadData, 2200);
                 } catch (error) {
                     console.error('刪除失敗:', error);
                     alert('刪除失敗');
@@ -1658,6 +1861,7 @@
                 renderFriendsTable();
                 updatePlayerSelects();
                 renderGroupButtons();
+                populateHistoryFilters();
                 alert(`成功新增牌友：${name} (${nickname})`);
             }
         });
@@ -1671,6 +1875,8 @@
                 await syncFriendsToCloud();
                 renderFriendsTable();
                 updatePlayerSelects();
+                renderLeaderboard();
+                populateHistoryFilters();
                 alert('綽號已更新！');
             }
         }
@@ -1757,12 +1963,12 @@
                         p3Name: p3N, p3Score: p3S, p4Name: p4N, p4Score: p4S
                     })
                 });
-                alert('戰績已送出至雲端！');
+                alert('戰績已送出至雲端（約 2～3 秒完成同步）！');
                 document.getElementById('gameForm').reset();
                 setDefaultDates();
                 renderQuickLocations();
                 renderPlayerInputs();
-                setTimeout(loadData, 2000);
+                setTimeout(loadData, 2200);
             } catch (err) { alert('上傳失敗'); }
             finally { btn.innerText = '新增戰績並存入雲端'; btn.disabled = false; }
         });
