@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🀄 麻將即時戰績排行榜</title>
+
+    <!-- PWA / 手機主畫面全螢幕設定 -->
+    <meta name="application-name" content="麻將戰績">
+    <meta name="apple-mobile-web-app-title" content="麻將戰績">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#b45309">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
@@ -148,6 +157,23 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="legendsGrid"></div>
+            </div>
+
+            <!-- 🔥 連勝／連敗紀錄牆 -->
+            <div class="bg-white/85 border border-stone-200/80 rounded-3xl p-6 shadow-xl backdrop-blur-md space-y-4">
+                <div class="flex items-center justify-between border-b border-stone-200 pb-4 gap-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-xl">🔥</div>
+                        <div>
+                            <h2 class="text-base font-bold text-amber-800">連勝／連敗紀錄牆</h2>
+                            <p class="text-xs text-stone-500">依牌局日期排序統計歷史最長連勝/連敗與現役狀態</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] bg-amber-50 text-amber-800 px-3 py-1 rounded-full font-bold border border-amber-200">開打前調侃必看</span>
+                </div>
+                <div id="streakWallGrid" class="space-y-4">
+                    <span class="text-xs text-stone-400">載入中...</span>
+                </div>
             </div>
 
             <div class="bg-white/85 border border-stone-200/80 rounded-3xl p-6 shadow-xl backdrop-blur-md space-y-4">
@@ -453,6 +479,41 @@
     </div>
 
     <script>
+        (function initPwaAssets() {
+            const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b45309"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#ca8a04"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="270" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">🀄</text></svg>`;
+            const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+
+            const appleLink = document.createElement('link');
+            appleLink.rel = 'apple-touch-icon';
+            appleLink.href = iconDataUrl;
+            document.head.appendChild(appleLink);
+
+            const iconLink = document.createElement('link');
+            iconLink.rel = 'icon';
+            iconLink.type = 'image/svg+xml';
+            iconLink.href = iconDataUrl;
+            document.head.appendChild(iconLink);
+
+            const manifestObj = {
+                name: '麻將戰績',
+                short_name: '麻將戰績',
+                start_url: './',
+                scope: './',
+                display: 'standalone',
+                background_color: '#f7f4ed',
+                theme_color: '#b45309',
+                icons: [
+                    { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+                    { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = URL.createObjectURL(blob);
+            document.head.appendChild(manifestLink);
+        })();
+
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz3c7X_Amn2wfe02Esonpr6YSDHnrldCdnh2fjq_AZyIgteFi--nO5XUYHwHCjVt4B9/exec";
 
         const TAB_MAP = {
@@ -740,7 +801,7 @@
             if (targetBtn) targetBtn.className = "px-3 py-2 text-xs font-bold rounded-xl transition-all bg-amber-700 text-white shadow-md";
 
             if (tab === 'rank') { updatePlayerSelects(); }
-            if (tab === 'insights') { renderLegends(); renderHistoryMonthlyChampions(); renderFeeStatistics(); updateMatchupDropdowns(); }
+            if (tab === 'insights') { renderLegends(); renderStreakWall(); renderHistoryMonthlyChampions(); renderFeeStatistics(); updateMatchupDropdowns(); }
             if (tab === 'monthly') { renderMonthlyLeaderboard(); }
             if (tab === 'history') { renderHistoryTable(); }
             if (tab === 'friends') { renderFriendsTable(); }
@@ -770,6 +831,7 @@
                 renderLeaderboard();
                 renderFeeStatistics();
                 renderLegends();
+                renderStreakWall();
                 renderHistoryMonthlyChampions();
                 updateMatchupDropdowns();
                 renderMonthlyLeaderboard();
@@ -849,6 +911,130 @@
                         <td class="py-4 px-4 text-right ${scoreClass}">${scoreText}</td>
                     </tr>`;
             });
+        }
+
+        function renderStreakWall() {
+            const grid = document.getElementById('streakWallGrid');
+            if (!grid) return;
+
+            if (!games || games.length === 0) {
+                grid.innerHTML = `<div class="text-xs text-stone-400 py-4 text-center">尚無牌局紀錄，無法計算連勝與連敗</div>`;
+                return;
+            }
+
+            const sortedGames = [...games].sort((a, b) => {
+                const ta = new Date(a.timestamp || 0).getTime();
+                const tb = new Date(b.timestamp || 0).getTime();
+                if (ta !== tb) return ta - tb;
+                return String(a.gameId || '').localeCompare(String(b.gameId || ''));
+            });
+
+            const playerSeries = {};
+            sortedGames.forEach(g => {
+                if (!g.scores) return;
+                Object.entries(g.scores).forEach(([fullName, scoreVal]) => {
+                    const pure = getPureName(fullName);
+                    if (!pure) return;
+                    if (!playerSeries[pure]) playerSeries[pure] = [];
+                    playerSeries[pure].push({
+                        score: Number(scoreVal),
+                        date: g.timestamp || ''
+                    });
+                });
+            });
+
+            let bestWinRecord = { maxStreak: 0, players: [] };
+            let worstLossRecord = { maxStreak: 0, players: [] };
+            const activeWinners = [];
+            const activeLosers = [];
+
+            Object.entries(playerSeries).forEach(([pure, records]) => {
+                let winRun = 0;
+                let lossRun = 0;
+                let playerBestWin = 0;
+                let playerWorstLoss = 0;
+
+                records.forEach(r => {
+                    if (r.score > 0) {
+                        winRun += 1;
+                        lossRun = 0;
+                        if (winRun > playerBestWin) playerBestWin = winRun;
+                    } else if (r.score < 0) {
+                        lossRun += 1;
+                        winRun = 0;
+                        if (lossRun > playerWorstLoss) playerWorstLoss = lossRun;
+                    } else {
+                        winRun = 0;
+                        lossRun = 0;
+                    }
+                });
+
+                const displayName = getLatestDisplayName(pure);
+
+                if (playerBestWin > 0) {
+                    if (playerBestWin > bestWinRecord.maxStreak) {
+                        bestWinRecord = { maxStreak: playerBestWin, players: [displayName] };
+                    } else if (playerBestWin === bestWinRecord.maxStreak) {
+                        bestWinRecord.players.push(displayName);
+                    }
+                }
+
+                if (playerWorstLoss > 0) {
+                    if (playerWorstLoss > worstLossRecord.maxStreak) {
+                        worstLossRecord = { maxStreak: playerWorstLoss, players: [displayName] };
+                    } else if (playerWorstLoss === worstLossRecord.maxStreak) {
+                        worstLossRecord.players.push(displayName);
+                    }
+                }
+
+                if (winRun > 0) {
+                    activeWinners.push({ name: displayName, streak: winRun });
+                } else if (lossRun > 0) {
+                    activeLosers.push({ name: displayName, streak: lossRun });
+                }
+            });
+
+            activeWinners.sort((a, b) => b.streak - a.streak);
+            activeLosers.sort((a, b) => b.streak - a.streak);
+
+            const winKingText = bestWinRecord.maxStreak > 0
+                ? `${bestWinRecord.players.join('、')}（${bestWinRecord.maxStreak} 連勝）`
+                : '尚無勝場紀錄';
+            const lossKingText = worstLossRecord.maxStreak > 0
+                ? `${worstLossRecord.players.join('、')}（${worstLossRecord.maxStreak} 連敗）`
+                : '尚無敗場紀錄';
+
+            const activeWinHtml = activeWinners.length > 0
+                ? activeWinners.map(w => `<span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-bold">🔥 ${w.name} <span class="text-emerald-600">${w.streak} 連勝中</span></span>`).join('')
+                : `<span class="text-xs text-stone-400">目前無人處於連勝狀態</span>`;
+
+            const activeLossHtml = activeLosers.length > 0
+                ? activeLosers.map(l => `<span class="inline-flex items-center gap-1 bg-rose-50 text-rose-800 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-bold">❄️ ${l.name} <span class="text-rose-600">${l.streak} 連敗中</span></span>`).join('')
+                : `<span class="text-xs text-stone-400">目前無人處於連敗狀態</span>`;
+
+            grid.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50/70 border border-emerald-200 rounded-2xl p-4 shadow-sm">
+                        <div class="text-[11px] font-bold text-emerald-800 tracking-wider uppercase">👑 歷史最長連勝王</div>
+                        <div class="text-base font-black text-stone-900 mt-1">${winKingText}</div>
+                        <div class="text-[11px] text-emerald-700/80 mt-1">單一玩家跨牌局連續正分最高紀錄</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-rose-50 to-orange-50/70 border border-rose-200 rounded-2xl p-4 shadow-sm">
+                        <div class="text-[11px] font-bold text-rose-800 tracking-wider uppercase">💀 歷史最慘連敗王</div>
+                        <div class="text-base font-black text-stone-900 mt-1">${lossKingText}</div>
+                        <div class="text-[11px] text-rose-700/80 mt-1">單一玩家跨牌局連續負分最高紀錄</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-4 space-y-2">
+                        <div class="text-xs font-bold text-emerald-800">⚡ 現役連勝中</div>
+                        <div class="flex flex-wrap gap-2">${activeWinHtml}</div>
+                    </div>
+                    <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-4 space-y-2">
+                        <div class="text-xs font-bold text-rose-800">🩹 現役連敗中（開打前重點關照）</div>
+                        <div class="flex flex-wrap gap-2">${activeLossHtml}</div>
+                    </div>
+                </div>`;
         }
 
         function renderLegends() {
