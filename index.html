@@ -29,14 +29,19 @@
         
         <!-- 頂部標題與分頁切換 -->
         <header class="flex flex-col md:flex-row justify-between items-center gap-4 bg-white/85 border border-stone-200/80 p-5 md:p-6 rounded-3xl shadow-xl backdrop-blur-md">
-            <div class="flex items-center space-x-3.5">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-700 via-amber-600 to-yellow-600 flex items-center justify-center text-2xl text-white shadow-lg shadow-amber-900/10">
-                    🀄
+            <div class="flex items-center justify-between w-full md:w-auto gap-3">
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-700 via-amber-600 to-yellow-600 flex items-center justify-center text-2xl text-white shadow-lg shadow-amber-900/10 shrink-0">
+                        🀄
+                    </div>
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-black text-stone-900 tracking-tight">麻將即時戰績排行榜</h1>
+                        <p class="text-xs text-stone-500 font-medium">雲端多人連線同步系統 (含極速記牌與俱樂部洞察)</p>
+                    </div>
                 </div>
-                <div>
-                    <h1 class="text-xl md:text-2xl font-black text-stone-900 tracking-tight">麻將即時戰績排行榜</h1>
-                    <p class="text-xs text-stone-500 font-medium">雲端多人連線同步系統 (含極速記牌與俱樂部洞察)</p>
-                </div>
+                <button type="button" onclick="openGuideModal()" class="shrink-0 text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 px-3 py-2 rounded-full border border-amber-300 shadow-sm transition-all active:scale-95 flex items-center gap-1">
+                    <span>📖</span> 使用說明
+                </button>
             </div>
 
             <div class="flex flex-wrap justify-center bg-stone-200/70 border border-stone-300/60 rounded-2xl p-1.5 shadow-inner gap-1.5">
@@ -149,12 +154,15 @@
         <!-- ==================== 分頁二：📈 俱樂部洞察與殿堂 ==================== -->
         <div id="pageInsights" class="space-y-6 hidden">
             <div class="bg-white/85 border border-stone-200/80 rounded-3xl p-6 shadow-xl backdrop-blur-md space-y-4">
-                <div class="flex items-center gap-3 border-b border-stone-200 pb-4">
-                    <div class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-xl">🏛️</div>
-                    <div>
-                        <h2 class="text-base font-bold text-amber-800">俱樂部榮譽殿堂 (四大傳奇獎項)</h2>
-                        <p class="text-xs text-stone-500">俱樂部歷史最高榮譽與傳奇紀錄</p>
+                <div class="flex items-center justify-between border-b border-stone-200 pb-4 gap-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-xl">🏛️</div>
+                        <div>
+                            <h2 class="text-base font-bold text-amber-800">俱樂部榮譽殿堂 (八大傳奇與趣味獎項)</h2>
+                            <p class="text-xs text-stone-500">正反對決、爆氣神蹟與守門員全收錄</p>
+                        </div>
                     </div>
+                    <span class="text-[11px] bg-amber-50 text-amber-800 px-3 py-1 rounded-full font-bold border border-amber-200 hidden sm:inline-block">4 正面 ＋ 4 趣味</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="legendsGrid"></div>
             </div>
@@ -166,7 +174,7 @@
                         <div class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-xl">🔥</div>
                         <div>
                             <h2 class="text-base font-bold text-amber-800">連勝／連敗紀錄牆</h2>
-                            <p class="text-xs text-stone-500">依牌局日期排序統計歷史最長連勝/連敗與現役狀態</p>
+                            <p class="text-xs text-stone-500">歷史最長紀錄與現役 2 連勝／2 連敗以上名單</p>
                         </div>
                     </div>
                     <span class="text-[11px] bg-amber-50 text-amber-800 px-3 py-1 rounded-full font-bold border border-amber-200">開打前調侃必看</span>
@@ -407,6 +415,51 @@
 
     </div>
 
+    <!-- 📖 使用說明 Modal -->
+    <div id="guideModal" class="fixed inset-0 bg-stone-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white border border-stone-200 rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-4 relative max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeGuideModal()" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 font-bold text-lg">✕</button>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-xl">📖</div>
+                <div>
+                    <h3 class="text-lg font-black text-stone-900">麻將戰績系統｜使用懶人包</h3>
+                    <p class="text-xs text-stone-500">手機變身全螢幕 App 與極速記牌教學</p>
+                </div>
+            </div>
+
+            <div class="space-y-3 text-xs text-stone-700 leading-relaxed">
+                <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 space-y-1.5">
+                    <div class="font-black text-amber-900 text-sm">📲 1. 手機變身桌面 App（全螢幕獨立開啟）</div>
+                    <p>• <strong>先跳出 LINE：</strong>從 LINE 點開連結後，請先按右下/右上角選單選擇 <strong>「以 Safari 或 Chrome 開啟」</strong>。</p>
+                    <p>• <strong>iPhone (Safari)：</strong>點底部「分享」按鈕 ➔「加入主畫面」➔「新增」。</p>
+                    <p>• <strong>Android (Chrome)：</strong>點右上角「⋮」選單 ➔「加到主畫面」或「安裝應用程式」。</p>
+                </div>
+
+                <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-1.5">
+                    <div class="font-black text-stone-900 text-sm">📝 2. 極速記牌 3 步驟</div>
+                    <p>• <strong>建立牌友：</strong>新朋友第一次打牌，請先到上方 <strong>「👥 牌友管理」</strong> 新增姓名與綽號。</p>
+                    <p>• <strong>一鍵代入：</strong>回 <strong>「🏆 總排行榜」</strong> 左側點擊 <strong>「⚡ 常用固定 4 人組」</strong> 可秒填四位玩家。</p>
+                    <p>• <strong>核對送出：</strong>切換「📈 贏 / 📉 輸」輸入分數（<strong>四家總和必須為 0</strong>），確認亮綠燈即可存入雲端。</p>
+                </div>
+
+                <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-1.5">
+                    <div class="font-black text-stone-900 text-sm">🔍 3. 隱藏版戰績與洞察功能</div>
+                    <p>• <strong>宿敵與肥羊：</strong>在總排行榜直接點擊任一位 <strong>「牌友名字」</strong>，查看最大剋星與頭號肥羊。</p>
+                    <p>• <strong>榮譽殿堂與連勝牆：</strong>切換至 <strong>「📈 俱樂部洞察」</strong> 查看八大獎項、連勝/連敗紀錄牆與雙人對戰帳本。</p>
+                </div>
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row gap-2">
+                <button type="button" id="copyGuideBtn" onclick="copyGroupGuide()" class="flex-1 bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700 text-white font-bold py-3 rounded-2xl transition-all shadow-md text-xs active:scale-[0.98]">
+                    📋 一鍵複製群組教學（貼到 LINE）
+                </button>
+                <button type="button" onclick="closeGuideModal()" class="sm:w-24 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold py-3 rounded-2xl text-xs">
+                    知道了
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- 👑 個人戰績 Modal -->
     <div id="playerModal" class="fixed inset-0 bg-stone-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white border border-stone-200 rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto">
@@ -529,6 +582,51 @@
         let friendsData = [];
         let locationsData = ["新北市板橋區", "花蓮縣花蓮市", "台北市"];
         let groupsData = [];
+
+        function openGuideModal() {
+            document.getElementById('guideModal').classList.remove('hidden');
+        }
+
+        function closeGuideModal() {
+            document.getElementById('guideModal').classList.add('hidden');
+        }
+
+        async function copyGroupGuide() {
+            const pageUrl = window.location.href.split('#')[0].split('?')[0] || 'https://zjl042916.github.io/-/';
+            const guideText = `🀄【麻將即時戰績排行榜｜使用懶人包】
+網址：${pageUrl}
+
+📲 建議先加到手機桌面（變全螢幕 App，不用每次翻連結）：
+1️⃣ 從 LINE 點開後，先按右上/右下角選「以 Safari 或 Chrome 開啟」
+2️⃣ iPhone 按下方「分享」➔「加入主畫面」；Android 按右上角「⋮」➔「加到主畫面」
+3️⃣ 桌面就會出現 🀄「麻將戰績」圖示！
+
+📝 賽後記牌 3 步驟：
+① 新牌友先到「👥 牌友管理」建姓名＋綽號
+② 回「🏆 總排行榜」可按「⚡ 常用 4 人組」一鍵代入
+③ 輸入輸贏分數與台費（四家總和需為 0）即可送出同步
+
+🔥 偷看戰績小技巧：
+・總排行榜點「人名」可看個人宿敵＆肥羊分析
+・點上方「📈 俱樂部洞察」可看八大榮譽殿堂、連勝／連敗紀錄牆跟歷史月冠軍！`;
+
+            const btn = document.getElementById('copyGuideBtn');
+            try {
+                await navigator.clipboard.writeText(guideText);
+                if (btn) {
+                    btn.innerText = '✅ 已複製！可直接貼到 LINE 群組';
+                    setTimeout(() => { btn.innerText = '📋 一鍵複製群組教學（貼到 LINE）'; }, 2500);
+                }
+            } catch (err) {
+                const ta = document.createElement('textarea');
+                ta.value = guideText;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                alert('✅ 已複製群組教學文案，可直接貼到 LINE 群組！');
+            }
+        }
 
         async function syncLocationsToCloud() {
             try {
@@ -987,9 +1085,9 @@
                     }
                 }
 
-                if (winRun > 0) {
+                if (winRun >= 2) {
                     activeWinners.push({ name: displayName, streak: winRun });
-                } else if (lossRun > 0) {
+                } else if (lossRun >= 2) {
                     activeLosers.push({ name: displayName, streak: lossRun });
                 }
             });
@@ -1005,12 +1103,18 @@
                 : '尚無敗場紀錄';
 
             const activeWinHtml = activeWinners.length > 0
-                ? activeWinners.map(w => `<span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-bold">🔥 ${w.name} <span class="text-emerald-600">${w.streak} 連勝中</span></span>`).join('')
-                : `<span class="text-xs text-stone-400">目前無人處於連勝狀態</span>`;
+                ? activeWinners.map(w => {
+                    const tag = w.streak >= 4 ? '牌桌印鈔機' : w.streak === 3 ? '手氣爆棚' : '手感發燙';
+                    return `<span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-bold">🔥 ${w.name} <span class="text-emerald-600">${w.streak} 連勝</span> <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded-md">${tag}</span></span>`;
+                }).join('')
+                : `<span class="text-xs text-stone-400">目前無人達到 2 連勝以上（大家五五波）</span>`;
 
             const activeLossHtml = activeLosers.length > 0
-                ? activeLosers.map(l => `<span class="inline-flex items-center gap-1 bg-rose-50 text-rose-800 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-bold">❄️ ${l.name} <span class="text-rose-600">${l.streak} 連敗中</span></span>`).join('')
-                : `<span class="text-xs text-stone-400">目前無人處於連敗狀態</span>`;
+                ? activeLosers.map(l => {
+                    const tag = l.streak >= 4 ? '急需轉運' : l.streak === 3 ? '建議改坐對家' : '小幅逆風';
+                    return `<span class="inline-flex items-center gap-1.5 bg-rose-50 text-rose-800 border border-rose-200 px-3 py-1.5 rounded-xl text-xs font-bold">❄️ ${l.name} <span class="text-rose-600">${l.streak} 連敗</span> <span class="text-[10px] bg-rose-600 text-white px-1.5 py-0.5 rounded-md">${tag}</span></span>`;
+                }).join('')
+                : `<span class="text-xs text-stone-400">目前無人達到 2 連敗以上（全員狀態正常）</span>`;
 
             grid.innerHTML = `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1027,11 +1131,11 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-4 space-y-2">
-                        <div class="text-xs font-bold text-emerald-800">⚡ 現役連勝中</div>
+                        <div class="text-xs font-bold text-emerald-800">⚡ 現役連勝中（≥ 2 連勝）</div>
                         <div class="flex flex-wrap gap-2">${activeWinHtml}</div>
                     </div>
                     <div class="bg-stone-50/80 border border-stone-200 rounded-2xl p-4 space-y-2">
-                        <div class="text-xs font-bold text-rose-800">🩹 現役連敗中（開打前重點關照）</div>
+                        <div class="text-xs font-bold text-rose-800">🩹 現役連敗中（≥ 2 連敗重點關照）</div>
                         <div class="flex flex-wrap gap-2">${activeLossHtml}</div>
                     </div>
                 </div>`;
@@ -1041,11 +1145,14 @@
             const grid = document.getElementById('legendsGrid');
             if (!grid) return;
 
-            let totalGamesMap = {};
-            let maxScore = -999999, highScoreStr = '尚無紀錄';
-            let maxAttendance = 0, attendanceKing = '尚無紀錄';
+            let maxSingleWin = -999999, highScoreStr = '尚無紀錄';
+            let maxSingleLoss = 999999, worstLossStr = '尚無紀錄';
             let topOverall = '尚無紀錄', maxTotalScore = -999999;
+            let charityKing = '尚無紀錄', minTotalScore = 999999;
             let bestWinRate = -1, winRateKing = '尚無紀錄';
+            let bestAvgScore = -999999, efficiencyKing = '尚無紀錄';
+            let maxSwing = -1, rollerCoasterKing = '尚無紀錄';
+            let maxWinCount = 0, stingyKeeper = '尚無紀錄';
 
             let playerScoresMap = {};
             games.forEach(g => {
@@ -1054,64 +1161,114 @@
                     const pure = getPureName(fullName);
                     const score = Number(scoreVal);
                     if (!pure) return;
-                    totalGamesMap[pure] = (totalGamesMap[pure] || 0) + 1;
                     if (!playerScoresMap[pure]) playerScoresMap[pure] = [];
                     playerScoresMap[pure].push({ date: g.timestamp, score: score });
 
-                    if (score > maxScore) {
-                        maxScore = score;
+                    if (score > maxSingleWin) {
+                        maxSingleWin = score;
                         highScoreStr = `${getLatestDisplayName(pure)} (+${score}分)`;
+                    }
+                    if (score < maxSingleLoss) {
+                        maxSingleLoss = score;
+                        worstLossStr = `${getLatestDisplayName(pure)} (${score}分)`;
                     }
                 });
             });
 
-            Object.entries(totalGamesMap).forEach(([pure, count]) => {
-                if (count > maxAttendance) {
-                    maxAttendance = count;
-                    attendanceKing = `${getLatestDisplayName(pure)} (${count}場)`;
-                }
-            });
-
             Object.entries(playerScoresMap).forEach(([pure, arr]) => {
-                let total = arr.reduce((sum, item) => sum + item.score, 0);
-                let wins = arr.filter(item => item.score > 0).length;
-                let rate = arr.length > 0 ? Math.round((wins / arr.length) * 100) : 0;
+                const disp = getLatestDisplayName(pure);
+                const total = arr.reduce((sum, item) => sum + item.score, 0);
+                const wins = arr.filter(item => item.score > 0).length;
+                const rate = arr.length > 0 ? Math.round((wins / arr.length) * 100) : 0;
+                const avg = arr.length > 0 ? Math.round(total / arr.length) : 0;
+                const high = Math.max(...arr.map(i => i.score));
+                const low = Math.min(...arr.map(i => i.score));
+                const swing = high - low;
 
                 if (total > maxTotalScore) {
                     maxTotalScore = total;
-                    topOverall = `${getLatestDisplayName(pure)} (${total > 0 ? '+' + total : total}分)`;
+                    topOverall = `${disp} (${total > 0 ? '+' + total : total}分)`;
                 }
 
-                if (arr.length >= 2 && rate > bestWinRate) {
+                if (total < minTotalScore) {
+                    minTotalScore = total;
+                    charityKing = `${disp} (${total > 0 ? '+' + total : total}分)`;
+                }
+
+                if (wins > maxWinCount) {
+                    maxWinCount = wins;
+                    stingyKeeper = `${disp} (贏 ${wins} 場)`;
+                }
+
+                if (swing > maxSwing && arr.length >= 2) {
+                    maxSwing = swing;
+                    rollerCoasterKing = `${disp} (落差 ${swing} 分)`;
+                }
+
+                if (arr.length >= 3 && rate > bestWinRate) {
                     bestWinRate = rate;
-                    winRateKing = `${getLatestDisplayName(pure)} (${rate}%)`;
+                    winRateKing = `${disp} (${rate}%)`;
+                }
+
+                if (arr.length >= 3 && avg > bestAvgScore) {
+                    bestAvgScore = avg;
+                    efficiencyKing = `${disp} (場均 ${avg > 0 ? '+' + avg : avg} 分)`;
                 }
             });
 
             if (winRateKing === '尚無紀錄' && Object.keys(playerScoresMap).length > 0) {
                 winRateKing = topOverall;
             }
+            if (efficiencyKing === '尚無紀錄' && Object.keys(playerScoresMap).length > 0) {
+                efficiencyKing = topOverall;
+            }
+            if (maxSingleLoss >= 0) {
+                worstLossStr = '尚無負分紀錄';
+            }
+            if (minTotalScore >= 0 && Object.keys(playerScoresMap).length > 0) {
+                charityKing = '全員皆正分';
+            }
 
             grid.innerHTML = `
                 <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 rounded-2xl shadow-md">
-                    <div class="text-xs opacity-90 uppercase tracking-wider font-bold">🕒 本群最強印鈔機</div>
+                    <div class="text-xs opacity-90 uppercase tracking-wider font-bold">💰 本群最強印鈔機</div>
                     <div class="text-lg font-black mt-1">${topOverall}</div>
                     <div class="text-[11px] opacity-80 mt-1">累積得分最高統治者</div>
                 </div>
-                <div class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white p-5 rounded-2xl shadow-md">
-                    <div class="text-xs opacity-90 uppercase tracking-wider font-bold">🏃‍♂️ 全勤苦行僧</div>
-                    <div class="text-lg font-black mt-1">${attendanceKing}</div>
-                    <div class="text-[11px] opacity-80 mt-1">出賽最熱血積極</div>
+                <div class="bg-gradient-to-br from-sky-500 to-blue-600 text-white p-5 rounded-2xl shadow-md">
+                    <div class="text-xs opacity-90 uppercase tracking-wider font-bold">⚡ 效率收割機</div>
+                    <div class="text-lg font-black mt-1">${efficiencyKing}</div>
+                    <div class="text-[11px] opacity-80 mt-1">平均每場賺最多（限 ≥3 場）</div>
                 </div>
                 <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-5 rounded-2xl shadow-md">
                     <div class="text-xs opacity-90 uppercase tracking-wider font-bold">🔥 不敗戰神・常勝無敵</div>
                     <div class="text-lg font-black mt-1">${winRateKing}</div>
-                    <div class="text-[11px] opacity-80 mt-1">綜合勝率最高常勝軍</div>
+                    <div class="text-[11px] opacity-80 mt-1">綜合勝率最高常勝軍（限 ≥3 場）</div>
                 </div>
                 <div class="bg-gradient-to-br from-purple-500 to-pink-600 text-white p-5 rounded-2xl shadow-md">
                     <div class="text-xs opacity-90 uppercase tracking-wider font-bold">💥 天降神蹟・一波帶走</div>
                     <div class="text-lg font-black mt-1">${highScoreStr}</div>
-                    <div class="text-[11px] opacity-80 mt-1">歷史單場最高得分紀錄</div>
+                    <div class="text-[11px] opacity-80 mt-1">歷史單場最高正分紀錄</div>
+                </div>
+                <div class="bg-gradient-to-br from-rose-500 to-red-600 text-white p-5 rounded-2xl shadow-md">
+                    <div class="text-xs opacity-90 uppercase tracking-wider font-bold">💸 慈善大善人</div>
+                    <div class="text-lg font-black mt-1">${charityKing}</div>
+                    <div class="text-[11px] opacity-80 mt-1">累積負分最多・專程來做公益</div>
+                </div>
+                <div class="bg-gradient-to-br from-slate-700 to-zinc-800 text-white p-5 rounded-2xl shadow-md">
+                    <div class="text-xs opacity-90 uppercase tracking-wider font-bold">💀 單場最慘血崩王</div>
+                    <div class="text-lg font-black mt-1">${worstLossStr}</div>
+                    <div class="text-[11px] opacity-80 mt-1">歷史單場最慘負分紀錄</div>
+                </div>
+                <div class="bg-gradient-to-br from-violet-600 to-indigo-700 text-white p-5 rounded-2xl shadow-md">
+                    <div class="text-xs opacity-90 uppercase tracking-wider font-bold">🎢 雲霄飛車大怒神</div>
+                    <div class="text-lg font-black mt-1">${rollerCoasterKing}</div>
+                    <div class="text-[11px] opacity-80 mt-1">單場最高與最低落差最大</div>
+                </div>
+                <div class="bg-gradient-to-br from-teal-600 to-cyan-700 text-white p-5 rounded-2xl shadow-md">
+                    <div class="text-xs opacity-90 uppercase tracking-wider font-bold">🎯 鐵公雞守門員</div>
+                    <div class="text-lg font-black mt-1">${stingyKeeper}</div>
+                    <div class="text-[11px] opacity-80 mt-1">正分勝場數最多・不論大小都守住</div>
                 </div>`;
         }
 
@@ -1351,6 +1508,8 @@
                 document.getElementById('monthMvpName').innerText = getLatestDisplayName(sorted[0][0]);
                 document.getElementById('monthMvpScore').innerText = sorted[0][1].totalScore > 0 ? `+${sorted[0][1].totalScore}` : sorted[0][1].totalScore;
                 banner.classList.remove('hidden');
+            } else if (banner) {
+                banner.classList.add('hidden');
             }
             const tbody = document.getElementById('monthlyLeaderboardBody');
             if (!tbody) return;
