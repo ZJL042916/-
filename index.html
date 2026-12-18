@@ -30,7 +30,7 @@
 <body class="text-stone-800 min-h-screen p-4 md:p-8 font-sans selection:bg-amber-600 selection:text-white">
     <div class="max-w-5xl mx-auto space-y-6">
         
-        <!-- 頂部標題與分頁切換（已修復跑版問題） -->
+        <!-- 頂部標題與分頁切換 -->
         <header class="flex flex-col xl:flex-row justify-between items-center gap-3 bg-white/85 border border-stone-200/80 p-4 md:p-5 rounded-3xl shadow-xl backdrop-blur-md">
             <div class="flex items-center justify-between w-full xl:w-auto gap-3 shrink-0">
                 <div class="flex items-center space-x-3">
@@ -51,6 +51,7 @@
                 <div class="inline-flex flex-nowrap justify-start xl:justify-end bg-stone-200/70 border border-stone-300/60 rounded-2xl p-1 shadow-inner gap-1 min-w-max">
                     <button type="button" onclick="switchTab('rank')" id="tabRank" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all bg-amber-700 text-white shadow-md whitespace-nowrap">🏆 總排行榜</button>
                     <button type="button" onclick="switchTab('insights')" id="tabInsights" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📈 俱樂部洞察</button>
+                    <button type="button" onclick="switchTab('season')" id="tabSeason" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">🏟️ 賽季聯賽</button>
                     <button type="button" onclick="switchTab('monthly')" id="tabMonthly" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📅 月排行榜</button>
                     <button type="button" onclick="switchTab('history')" id="tabHistory" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📜 牌局明細</button>
                     <button type="button" onclick="switchTab('friends')" id="tabFriends" class="px-2.5 py-2 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">👥 牌友管理</button>
@@ -61,7 +62,7 @@
 
         <!-- ==================== 分頁一：總戰績排行榜 ==================== -->
         <div id="pageRank" class="space-y-6">
-            <!-- F：MVP 雙欄戰況中心 -->
+            <!-- MVP 雙欄戰況中心 -->
             <div id="mvpBanner" class="bg-gradient-to-r from-amber-50/95 via-white to-orange-50/95 border border-amber-200 rounded-3xl p-5 md:p-6 shadow-xl backdrop-blur-md relative overflow-hidden hidden">
                 <div class="absolute -right-4 -bottom-6 text-8xl md:text-9xl text-amber-900/5 pointer-events-none font-black select-none">MVP</div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 relative z-10 items-center">
@@ -139,7 +140,7 @@
                     </form>
                 </div>
 
-                <!-- 右側：總排行榜（E：表格內前三名高亮＋頭銜徽章） -->
+                <!-- 右側：總排行榜 -->
                 <div class="md:col-span-2 space-y-6 flex flex-col">
                     <div class="bg-white/85 border border-stone-200/80 rounded-3xl shadow-xl backdrop-blur-md flex flex-col overflow-hidden">
                         <div class="p-5 md:p-6 border-b border-stone-200 flex justify-between items-center bg-stone-50/50">
@@ -293,7 +294,91 @@
             </div>
         </div>
 
-        <!-- ==================== 分頁三：月排行榜 ==================== -->
+        <!-- ==================== 分頁三：🏟️ 賽季聯賽 ==================== -->
+        <div id="pageSeason" class="space-y-6 hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white/85 border border-stone-200/80 rounded-3xl p-5 shadow-xl backdrop-blur-md">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-xl">🏟️</div>
+                    <div>
+                        <h2 class="text-base font-bold text-amber-800">賽季聯賽</h2>
+                        <p class="text-xs text-stone-500">全自動 Q1–Q4 結算・無需報名・允許包辦多冠</p>
+                    </div>
+                </div>
+                <select id="season-select" onchange="renderSeasonView(this.value)" class="bg-stone-50 text-amber-900 font-bold text-xs border border-stone-300 rounded-xl px-3 py-2 focus:outline-none focus:border-amber-600"></select>
+            </div>
+
+            <div class="bg-gradient-to-r from-amber-50/95 via-white to-orange-50/95 border border-amber-200 rounded-3xl p-5 md:p-6 shadow-xl flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span id="season-status-badge" class="px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">● 進行中</span>
+                        <span id="season-date-range" class="text-stone-500">-</span>
+                    </div>
+                    <h3 id="season-title" class="text-2xl font-black text-stone-900">-</h3>
+                    <p id="season-hype-text" class="text-xs text-amber-900 font-semibold">載入中...</p>
+                </div>
+                <div class="flex items-center gap-4 bg-white/90 border border-amber-200 rounded-2xl px-4 py-3 self-start md:self-auto">
+                    <div class="text-center pr-3 border-r border-stone-200">
+                        <div class="text-[10px] text-stone-500 font-bold">距離結算</div>
+                        <div id="season-countdown" class="text-xl font-black text-amber-700">-</div>
+                    </div>
+                    <div class="text-center pr-3 border-r border-stone-200">
+                        <div class="text-[10px] text-stone-500 font-bold">本季場次</div>
+                        <div id="season-total-games" class="text-lg font-black text-stone-900">0</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-[10px] text-stone-500 font-bold">參戰人數</div>
+                        <div id="season-total-players" class="text-lg font-black text-stone-900">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white/85 border border-stone-200/80 rounded-3xl p-6 shadow-xl backdrop-blur-md space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-base font-bold text-amber-800">🏅 本季 8 大印記歸屬</h3>
+                    <span class="text-xs text-stone-500">獨立計算・可重複包辦</span>
+                </div>
+                <div id="season-badges-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white/85 border border-stone-200/80 rounded-3xl shadow-xl overflow-hidden">
+                    <div class="px-5 py-4 border-b border-stone-200 bg-stone-50/60">
+                        <h3 class="text-base font-bold text-amber-800">🏆 主榜：賽季總積分榜</h3>
+                        <p class="text-xs text-stone-500">不設場次門檻，點列可開生涯卡</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-stone-200 text-stone-500 text-xs">
+                                    <th class="py-3 px-4">排名</th>
+                                    <th class="py-3 px-4">牌友</th>
+                                    <th class="py-3 px-4 text-center">場次</th>
+                                    <th class="py-3 px-4 text-center hidden sm:table-cell">勝率</th>
+                                    <th class="py-3 px-4 text-right">本季總分</th>
+                                </tr>
+                            </thead>
+                            <tbody id="season-main-leaderboard" class="divide-y divide-stone-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white/85 border border-stone-200/80 rounded-3xl shadow-xl overflow-hidden flex flex-col">
+                    <div class="px-5 py-4 border-b border-stone-200 bg-stone-50/60 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-bold text-amber-800">⚡ 效率副榜</h3>
+                            <span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">門檻：3 場</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5 bg-stone-200/70 p-1 rounded-xl">
+                            <button type="button" id="sub-tab-avg" onclick="switchSeasonSubTab('avg')" class="py-1.5 text-xs font-bold rounded-lg bg-amber-700 text-white shadow-sm transition">🎯 場均排行</button>
+                            <button type="button" id="sub-tab-winrate" onclick="switchSeasonSubTab('winrate')" class="py-1.5 text-xs font-bold rounded-lg text-stone-600 hover:text-stone-900 transition">👑 勝率排行</button>
+                        </div>
+                    </div>
+                    <div id="season-sub-leaderboard" class="divide-y divide-stone-100 flex-1"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 分頁四：月排行榜 ==================== -->
         <div id="pageMonthly" class="space-y-6 hidden">
             <div class="bg-white/85 border border-stone-200/80 rounded-3xl p-5 md:p-6 shadow-xl backdrop-blur-md flex flex-col md:flex-row justify-between items-center gap-4">
                 <div class="flex items-center gap-3.5">
@@ -338,7 +423,7 @@
             </div>
         </div>
 
-        <!-- ==================== 分頁四：牌局明細（含快速篩選） ==================== -->
+        <!-- ==================== 分頁五：牌局明細（含快速篩選） ==================== -->
         <div id="pageHistory" class="space-y-6 hidden">
             <div class="bg-white/85 border border-stone-200/80 rounded-3xl shadow-xl backdrop-blur-md overflow-hidden p-5 md:p-6 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -383,7 +468,7 @@
             </div>
         </div>
 
-        <!-- ==================== 分頁五：牌友管理 ==================== -->
+        <!-- ==================== 分頁六：牌友管理 ==================== -->
         <div id="pageFriends" class="space-y-6 hidden">
             <div class="bg-white/85 border border-stone-200/80 rounded-3xl p-6 md:p-8 shadow-xl backdrop-blur-md max-w-xl mx-auto">
                 <h2 class="text-base font-bold text-amber-800 mb-5 flex items-center gap-2">
@@ -415,7 +500,7 @@
             </div>
         </div>
 
-        <!-- ==================== 分頁六：常用群組管理 ==================== -->
+        <!-- ==================== 分頁七：常用群組管理 ==================== -->
         <div id="pageGroups" class="space-y-6 hidden">
             <div class="bg-white/85 border border-stone-200/80 rounded-3xl p-6 md:p-8 shadow-xl backdrop-blur-md max-w-xl mx-auto space-y-6">
                 <h2 class="text-base font-bold text-amber-800 flex items-center gap-2">
@@ -493,7 +578,7 @@
                 <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-1.5">
                     <div class="font-black text-stone-900 text-sm">🔍 3. 個人生涯卡與隱藏機能</div>
                     <p>• <strong>生涯卡與成就：</strong>在總排行榜直接點擊任一位 <strong>「牌友名字」</strong>，查看 SSR 稀有度卡面、四維能力條、6 大生涯成就與宿敵肥羊。</p>
-                    <p>• <strong>榮譽殿堂與連勝牆：</strong>切換至 <strong>「📈 俱樂部洞察」</strong> 查看八大獎項、連勝/連敗紀錄牆與雙人對戰帳本。</p>
+                    <p>• <strong>榮譽殿堂與連勝牆：</strong>切換至 <strong>「📈 俱樂部洞察」</strong> 查看八大榮譽殿堂、連勝/連敗紀錄牆與雙人對戰帳本。</p>
                 </div>
             </div>
 
@@ -634,6 +719,15 @@
                 <div id="modalAchievementsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
             </div>
 
+            <!-- 歷屆賽季印記（已結算季度永久累積） -->
+            <div class="space-y-1.5 border-t border-stone-200/80 pt-3">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-black text-stone-800">🎖️ 歷屆賽季印記</h4>
+                    <span id="modal-season-badge-count" class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">0 枚</span>
+                </div>
+                <div id="modal-season-badges" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
             <!-- 近期戰績明細折疊區 -->
             <details class="border-t border-stone-200/80 pt-3 group">
                 <summary class="text-xs font-bold text-stone-600 cursor-pointer hover:text-amber-800 list-none flex items-center justify-between">
@@ -725,6 +819,7 @@
         const TAB_MAP = {
             rank: { page: 'pageRank', btn: 'tabRank' },
             insights: { page: 'pageInsights', btn: 'tabInsights' },
+            season: { page: 'pageSeason', btn: 'tabSeason' },
             monthly: { page: 'pageMonthly', btn: 'tabMonthly' },
             history: { page: 'pageHistory', btn: 'tabHistory' },
             friends: { page: 'pageFriends', btn: 'tabFriends' },
@@ -1075,6 +1170,7 @@
 
             if (tab === 'rank') { updatePlayerSelects(); }
             if (tab === 'insights') { renderLegends(); renderStreakWall(); renderHistoryMonthlyChampions(); renderFeeStatistics(); updateMatchupDropdowns(); }
+            if (tab === 'season' && typeof initSeasonLeague === 'function') { initSeasonLeague(games); }
             if (tab === 'monthly') { renderMonthlyLeaderboard(); }
             if (tab === 'history') { populateHistoryFilters(); renderHistoryTable(); }
             if (tab === 'friends') { renderFriendsTable(); }
@@ -1093,6 +1189,7 @@
                 const response = await fetch(`${WEB_APP_URL}${sep}_t=${Date.now()}`, { cache: 'no-store' });
                 const data = await response.json();
                 games = data.games || [];
+                window.games = games;
                 friendsData = data.friends || [];
                 if (data.locations && data.locations.length > 0) {
                     locationsData = data.locations;
@@ -1113,6 +1210,10 @@
                 renderFriendsTable();
                 renderGroupsTable();
                 updateGroupMemberDropdowns();
+
+                if (typeof initSeasonLeague === 'function') {
+                    initSeasonLeague(games);
+                }
 
                 loading.style.display = 'none';
                 table.classList.remove('hidden');
@@ -1595,7 +1696,6 @@
             const rankIdx = sortedAll.findIndex(([p]) => p === pureName);
             const rankNum = rankIdx >= 0 ? rankIdx + 1 : '-';
 
-            // 依時間正序排列，用來計算連勝／連敗與近期 5 場走勢
             const sortedGamesAsc = [...games].sort((a, b) => {
                 const ta = new Date(a.timestamp || 0).getTime();
                 const tb = new Date(b.timestamp || 0).getTime();
@@ -1649,7 +1749,6 @@
             const avgLoss = lossRecs.length > 0 ? Math.round(lossRecs.reduce((s, r) => s + r.score, 0) / lossRecs.length) : 0;
             const uniqueLocCount = Object.keys(locationStats).length;
 
-            // 計算歷史最長連勝/連敗 & 現役狀態
             let winRun = 0, lossRun = 0, bestWinStreak = 0, worstLossStreak = 0;
             playerRecords.forEach(r => {
                 if (r.score > 0) {
@@ -1661,7 +1760,6 @@
                 } else { winRun = 0; lossRun = 0; }
             });
 
-            // 稀有度邊框 & 段位
             const shell = document.getElementById('playerCardShell');
             const rarityBadge = document.getElementById('modalRarityBadge');
             let rarityLabel = 'R';
@@ -1695,7 +1793,6 @@
             document.getElementById('modalPlayerName').innerText = displayName;
             document.getElementById('modalRankSubtitle').innerText = `${rankSubtitle}｜總累積榜 #${rankNum}`;
 
-            // 現役狀態與排名徽章列
             let badgeHtml = '';
             if (winRun >= 2) {
                 badgeHtml += `<span class="text-[11px] font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">🔥 ${winRun}連勝・手感發燙</span>`;
@@ -1707,7 +1804,6 @@
             badgeHtml += `<span class="text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full">🏆 總榜 #${rankNum}</span>`;
             document.getElementById('modalBadgesRow').innerHTML = badgeHtml;
 
-            // 六宮格數值
             document.getElementById('modalTotalGames').innerText = `${totalGames} 場`;
             document.getElementById('modalWinRate').innerText = `${winRate}%`;
             const sElem = document.getElementById('modalTotalScore');
@@ -1718,7 +1814,6 @@
             document.getElementById('modalMaxWin').innerText = maxWin > 0 ? `+${maxWin} 分` : `${maxWin} 分`;
             document.getElementById('modalMaxLoss').innerText = maxLoss < 0 ? `${maxLoss} 分` : `${maxLoss} 分`;
 
-            // 四維能力條 (0~100%)
             const clamp = (v) => Math.max(10, Math.min(100, Math.round(v)));
             const burstPct = totalGames > 0 ? clamp((Math.max(0, maxWin) / 500) * 100) : 0;
             const stabilityPct = totalGames > 0 ? clamp(winRate * 0.9 + (totalGames >= 10 ? 15 : 5)) : 0;
@@ -1734,7 +1829,6 @@
             document.getElementById('dimDomVal').innerText = `${domPct}%`;
             document.getElementById('dimDomBar').style.width = `${domPct}%`;
 
-            // 近 5 場走勢膠囊
             const recent5 = playerRecords.slice(-5);
             const capsulesHtml = recent5.map(r => {
                 if (r.score > 0) return `<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full text-[11px] font-bold">✓ 贏 +${r.score}</span>`;
@@ -1744,7 +1838,6 @@
             document.getElementById('modalRecentCapsules').innerHTML = capsulesHtml || `<span class="text-xs text-stone-400">尚無近期紀錄</span>`;
             document.getElementById('modalWinLossAvgText').innerText = `贏場均 +${avgWin} 分 ／ 輸場均 ${avgLoss} 分`;
 
-            // 宿敵 vs 肥羊
             const sortedOpp = Object.entries(opponentNetMap).sort(([,a], [,b]) => a - b);
             let nemesisText = '尚無明顯剋星';
             let cashCowText = '尚無明顯肥羊';
@@ -1763,7 +1856,6 @@
             document.getElementById('modalNemesis').innerHTML = nemesisText;
             document.getElementById('modalCashCow').innerHTML = cashCowText;
 
-            // 福地主場 & 最常同桌搭檔
             const locEntries = Object.entries(locationStats).sort(([,a], [,b]) => b.net - a.net);
             if (locEntries.length > 0) {
                 const [bestLoc, lData] = locEntries[0];
@@ -1780,7 +1872,6 @@
                 document.getElementById('modalTopPartner').innerText = '尚無搭檔紀錄';
             }
 
-            // 6 大生涯成就徽章牆 (已確認門檻)
             const achievements = [
                 { icon: '🌱', title: '開胡首勝', unlocked: wins >= 1, progress: `${Math.min(wins, 1)}/1 勝` },
                 { icon: '💥', title: '單場爆氣', unlocked: maxWin >= 300, progress: maxWin >= 300 ? '已達 +300 分' : `最高 ${maxWin}/300` },
@@ -1810,7 +1901,10 @@
                 </div>`;
             }).join('');
 
-            // 完整個人近期對戰紀錄
+            if (typeof renderPlayerSeasonArchive === 'function') {
+                renderPlayerSeasonArchive(pureName);
+            }
+
             const historyDesc = [...playerRecords].reverse();
             document.getElementById('modalHistoryList').innerHTML = historyDesc.map(r => {
                 const sClass = r.score >= 0 ? 'text-emerald-700' : 'text-rose-700';
@@ -1820,7 +1914,6 @@
                 </div>`;
             }).join('') || `<div class="text-xs text-stone-400 text-center py-4">尚無對戰紀錄</div>`;
 
-            // 準備一鍵複製文案
             lastCopiedProfileText = `🀄【麻將生涯戰績卡】${displayName}
 段位：${rarityLabel}（總榜 #${rankNum}）
 總場次：${totalGames} 場｜勝率：${winRate}%｜累積：${formatSignedScore(totalScore)} 分
@@ -2156,5 +2249,6 @@
 
         loadData();
     </script>
+    <script src="./seasonLeague.js"></script>
 </body>
 </html>
