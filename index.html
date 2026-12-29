@@ -30,7 +30,7 @@
 <body class="text-stone-800 min-h-screen p-4 md:p-8 font-sans selection:bg-amber-600 selection:text-white">
     <div class="max-w-5xl mx-auto space-y-6">
 
-        <!-- 頂部標題與分頁切換 -->
+        <!-- 頂部標題與單排膠囊分頁切換 -->
         <header class="flex flex-col xl:flex-row justify-between items-center gap-3 bg-white/85 border border-stone-200/80 p-4 md:p-5 rounded-3xl shadow-xl backdrop-blur-md">
             <div class="flex items-center justify-between w-full xl:w-auto gap-3 shrink-0">
                 <div class="flex items-center space-x-3">
@@ -47,16 +47,16 @@
                 </button>
             </div>
 
-            <div class="w-full xl:w-auto xl:flex-1 min-w-0 overflow-x-auto xl:overflow-visible no-scrollbar">
-                <div class="flex xl:flex-wrap justify-start xl:justify-end bg-stone-200/70 border border-stone-300/60 rounded-2xl p-1 shadow-inner gap-1 w-max xl:w-auto">
-                    <button type="button" onclick="switchTab('rank')" id="tabRank" class="px-2 py-1.5 text-[11px] font-bold rounded-xl transition-all bg-amber-700 text-white shadow-md whitespace-nowrap">🏆 總排行榜</button>
-                    <button type="button" onclick="switchTab('insights')" id="tabInsights" class="px-2 py-1.5 text-[11px] font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📈 歷史殿堂</button>
-                    <button type="button" onclick="switchTab('season')" id="tabSeason" class="px-2 py-1.5 text-[11px] font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">🏟️ 賽季聯賽</button>
-                    <button type="button" onclick="switchTab('venues')" id="tabVenues" class="px-2 py-1.5 text-[11px] font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📍 麻將館</button>
-                    <button type="button" onclick="switchTab('monthly')" id="tabMonthly" class="px-2 py-1.5 text-[11px] font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📅 月排行榜</button>
-                    <button type="button" onclick="switchTab('history')" id="tabHistory" class="px-2 py-1.5 text-[11px] font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📜 牌局明細</button>
-                    <button type="button" onclick="switchTab('friends')" id="tabFriends" class="px-2 py-1.5 text-[11px] font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">👥 牌友管理</button>
-                    <button type="button" onclick="switchTab('groups')" id="tabGroups" class="px-2 py-1.5 text-[11px] font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">👥 常用群組</button>
+            <div class="w-full xl:w-auto xl:flex-1 min-w-0 overflow-x-auto no-scrollbar">
+                <div class="inline-flex items-center bg-stone-200/75 border border-stone-300/70 rounded-2xl p-1 shadow-inner gap-1 w-max">
+                    <button type="button" onclick="switchTab('rank')" id="tabRank" class="px-3 py-1.5 text-xs font-bold rounded-xl transition-all bg-amber-700 text-white shadow-sm whitespace-nowrap">🏆 總排行榜</button>
+                    <button type="button" onclick="switchTab('insights')" id="tabInsights" class="px-3 py-1.5 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📈 歷史殿堂</button>
+                    <button type="button" onclick="switchTab('season')" id="tabSeason" class="px-3 py-1.5 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">🏟️ 賽季聯賽</button>
+                    <button type="button" onclick="switchTab('venues')" id="tabVenues" class="px-3 py-1.5 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📍 麻將館</button>
+                    <button type="button" onclick="switchTab('monthly')" id="tabMonthly" class="px-3 py-1.5 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📅 月排行榜</button>
+                    <button type="button" onclick="switchTab('history')" id="tabHistory" class="px-3 py-1.5 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">📜 牌局明細</button>
+                    <button type="button" onclick="switchTab('friends')" id="tabFriends" class="px-3 py-1.5 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">👥 牌友管理</button>
+                    <button type="button" onclick="switchTab('groups')" id="tabGroups" class="px-3 py-1.5 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap">👥 常用群組</button>
                 </div>
             </div>
         </header>
@@ -357,7 +357,7 @@
                     <div class="w-11 h-11 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-xl">🏰</div>
                     <div>
                         <h2 class="text-base font-bold text-amber-800">麻將館據點與地盤佔領</h2>
-                        <p class="text-xs text-stone-500">結合常用場館資訊與歷史戰績，自動標記各地點「館主」</p>
+                        <p class="text-xs text-stone-500">上方依牌局地點算館主；下方常用清單整合雲端地點與歷史簡稱</p>
                     </div>
                 </div>
                 <span class="text-xs font-bold bg-amber-50 text-amber-800 px-3 py-1.5 rounded-full border border-amber-200 self-start sm:self-auto">點選「帶入記牌」即可跳轉</span>
@@ -369,7 +369,12 @@
             </div>
 
             <div class="space-y-3">
-                <h3 class="text-base font-bold text-amber-800 px-1">📍 常用麻將館位置清單</h3>
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-base font-bold text-amber-800">📍 常用麻將館位置清單</h3>
+                    <button type="button" onclick="openLocationManager()" class="text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full border border-amber-300 shadow-sm transition-all">
+                        ＋ 新增／管理地點
+                    </button>
+                </div>
                 <div id="venuesCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
         </div>
@@ -580,7 +585,6 @@
         <div id="playerCardShell" class="bg-[#fdfbf7] border-2 border-amber-400 rounded-3xl p-5 md:p-6 max-w-lg w-full shadow-2xl space-y-4 relative max-h-[92vh] overflow-y-auto">
             <button type="button" onclick="closePlayerModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 hover:text-stone-800 font-bold text-sm flex items-center justify-center transition-colors">✕</button>
 
-            <!-- 頂部段位與稀有度頭銜 -->
             <div class="text-center pt-1 space-y-1.5">
                 <div id="modalRarityBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-black tracking-wide shadow-sm bg-gradient-to-r from-amber-700 via-amber-600 to-yellow-600 text-white">
                     SSR 👑 牌桌霸主
@@ -590,7 +594,6 @@
                 <div class="flex flex-wrap justify-center gap-1.5 pt-1" id="modalBadgesRow"></div>
             </div>
 
-            <!-- 核心數據六宮格 -->
             <div class="grid grid-cols-3 gap-2.5">
                 <div class="bg-stone-100/80 border border-stone-200/90 rounded-2xl p-2.5 text-center">
                     <div class="text-[10px] text-stone-500 font-bold">總場次</div>
@@ -618,7 +621,7 @@
                 </div>
             </div>
 
-            <!-- 累積得分折線圖（取代四維能力條） -->
+            <!-- 累積得分折線圖 -->
             <div class="space-y-2 border-t border-stone-200/80 pt-3">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                     <h4 class="text-xs font-black text-stone-800">📈 累積得分走勢</h4>
@@ -634,7 +637,6 @@
                 </div>
             </div>
 
-            <!-- 近期 5 場走勢膠囊 ＋ 贏/輸均分對照 -->
             <div class="space-y-2 border-t border-stone-200/80 pt-3">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                     <h4 class="text-xs font-black text-stone-800">近期 5 場走勢</h4>
@@ -643,7 +645,6 @@
                 <div id="modalRecentCapsules" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <!-- 宿敵 vs 肥羊 對決卡 -->
             <div class="space-y-2 border-t border-stone-200/80 pt-3">
                 <h4 class="text-xs font-black text-stone-800">宿敵 vs 肥羊 (對戰關係)</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -652,7 +653,6 @@
                 </div>
             </div>
 
-            <!-- 福地主場 & 最常同桌搭檔 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                 <div class="bg-stone-100/80 border border-stone-200 rounded-2xl px-3.5 py-2.5">
                     <div class="text-[10px] font-bold text-stone-500 uppercase">📍 福地主場 / 守住地盤</div>
@@ -664,7 +664,6 @@
                 </div>
             </div>
 
-            <!-- 6 大生涯成就徽章牆 (2x3) -->
             <div class="space-y-2 border-t border-stone-200/80 pt-3">
                 <div class="flex items-center justify-between">
                     <h4 class="text-xs font-black text-stone-800">生涯成就牆</h4>
@@ -673,7 +672,6 @@
                 <div id="modalAchievementsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
             </div>
 
-            <!-- 歷屆賽季印記 -->
             <div class="space-y-1.5 border-t border-stone-200/80 pt-3">
                 <div class="flex items-center justify-between">
                     <h4 class="text-xs font-black text-stone-800">🎖️ 歷屆賽季印記</h4>
@@ -682,7 +680,6 @@
                 <div id="modal-season-badges" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <!-- 近期戰績明細折疊區 -->
             <details class="border-t border-stone-200/80 pt-3 group">
                 <summary class="text-xs font-bold text-stone-600 cursor-pointer hover:text-amber-800 list-none flex items-center justify-between">
                     <span>📜 展開完整個人近期對戰紀錄</span>
@@ -691,7 +688,6 @@
                 <div id="modalHistoryList" class="space-y-1.5 max-h-40 overflow-y-auto mt-2.5 pr-1"></div>
             </details>
 
-            <!-- 底部操作按鈕 -->
             <div class="pt-1 space-y-2">
                 <button type="button" id="copyProfileBtn" onclick="copyCurrentPlayerCard()" class="w-full bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700 text-white font-bold py-3 rounded-2xl transition-all shadow-lg shadow-amber-900/15 text-xs active:scale-[0.98] flex items-center justify-center gap-1.5">
                     <span>📋</span> 複製個人生涯戰績卡
@@ -709,7 +705,7 @@
             <button type="button" onclick="closeLocationManager()" class="absolute top-5 right-5 text-stone-400 font-bold">✕</button>
             <h3 class="text-lg font-black text-stone-900">管理雲端常用地點</h3>
             <form id="addLocationForm" class="flex gap-2">
-                <input type="text" id="newLocationInput" placeholder="例如：板橋麻將自助桌遊館 四維店" class="flex-1 bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-600" required>
+                <input type="text" id="newLocationInput" placeholder="例如：大三元 或 板橋麻將自助桌遊館" class="flex-1 bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-600" required>
                 <button type="submit" class="bg-amber-700 text-white font-bold px-4 py-2 rounded-xl text-xs">新增</button>
             </form>
             <div id="locationListContainer" class="space-y-2 max-h-48 overflow-y-auto"></div>
@@ -789,24 +785,28 @@
         const FEATURED_VENUES = [
             {
                 name: '板橋麻將自助桌遊館 四維店',
+                alias: '大三元',
                 address: '220新北市板橋區明翠里四維路144號1樓',
                 hours: '24 小時營業',
                 phone: '0974 018 091'
             },
             {
                 name: '麻賽客24H自助桌遊麻將-板橋包廂麻將',
+                alias: '',
                 address: '220新北市板橋區景星里館前東路8號地下室',
                 hours: '24 小時營業',
                 phone: '未提供'
             },
             {
                 name: '愛麻將IMAJ24小時自助桌遊｜板橋府中',
+                alias: '',
                 address: '220新北市板橋區館前東路8號',
                 hours: '24 小時營業',
                 phone: '未提供'
             },
             {
                 name: 'In fun包廂式自助桌遊-板橋站前店',
+                alias: '',
                 address: '220新北市板橋區深丘里民族路63號',
                 hours: '24 小時營業',
                 phone: '0968 000 659'
@@ -815,7 +815,7 @@
 
         let games = [];
         let friendsData = [];
-        let locationsData = ["新北市板橋區", "花蓮縣花蓮市", "台北市"];
+        let locationsData = ["大三元", "新北市板橋區", "花蓮縣花蓮市", "台北市"];
         let groupsData = [];
         let lastCopiedProfileText = '';
         let currentModalPureName = '';
@@ -920,7 +920,10 @@
         function renderQuickLocations() {
             const container = document.getElementById('quickLocationContainer');
             if (!container) return;
-            const merged = Array.from(new Set([...locationsData, ...FEATURED_VENUES.map(v => v.name)]));
+            const merged = Array.from(new Set([
+                ...locationsData,
+                ...FEATURED_VENUES.flatMap(v => [v.alias, v.name].filter(Boolean))
+            ]));
             container.innerHTML = merged.map(loc => {
                 const safeLoc = String(loc).replace(/'/g, "\\'");
                 return `<button type="button" onclick="setLocation('${safeLoc}')" class="text-[11px] bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-amber-800 px-2 py-1 rounded-lg border border-stone-200 transition-all font-semibold">${loc}</button>`;
@@ -955,6 +958,7 @@
             await syncLocationsToCloud();
             renderQuickLocations();
             renderLocationManagerList();
+            renderVenuesPage();
             input.value = '';
             alert('常用地點已新增！');
         });
@@ -965,6 +969,7 @@
             await syncLocationsToCloud();
             renderQuickLocations();
             renderLocationManagerList();
+            renderVenuesPage();
         }
 
         function getPureName(fullName) {
@@ -1156,14 +1161,14 @@
                 const pageEl = document.getElementById(page);
                 const btnEl = document.getElementById(btn);
                 if (pageEl) pageEl.classList.add('hidden');
-                if (btnEl) btnEl.className = "px-2 py-1.5 text-[11px] font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap";
+                if (btnEl) btnEl.className = "px-3 py-1.5 text-xs font-bold rounded-xl transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-300/50 whitespace-nowrap";
             });
             const target = TAB_MAP[tab];
             if (!target) return;
             const targetPage = document.getElementById(target.page);
             const targetBtn = document.getElementById(target.btn);
             if (targetPage) targetPage.classList.remove('hidden');
-            if (targetBtn) targetBtn.className = "px-2 py-1.5 text-[11px] font-bold rounded-xl transition-all bg-amber-700 text-white shadow-md whitespace-nowrap";
+            if (targetBtn) targetBtn.className = "px-3 py-1.5 text-xs font-bold rounded-xl transition-all bg-amber-700 text-white shadow-sm whitespace-nowrap";
 
             if (tab === 'rank') { updatePlayerSelects(); }
             if (tab === 'insights') { renderLegends(); renderStreakWall(); renderHistoryMonthlyChampions(); renderFeeStatistics(); updateMatchupDropdowns(); }
@@ -1403,7 +1408,7 @@
             const cardsGrid = document.getElementById('venuesCardsGrid');
             if (!lordsGrid || !cardsGrid) return;
 
-            const { venueMap, lords } = computeVenueLords();
+            const { lords } = computeVenueLords();
 
             if (lords.length === 0) {
                 lordsGrid.innerHTML = `<div class="text-xs text-stone-400 col-span-full">尚無已開張的牌局地點</div>`;
@@ -1426,28 +1431,23 @@
                 }).join('');
             }
 
-            cardsGrid.innerHTML = FEATURED_VENUES.map(v => {
-                const stats = venueMap.get(v.name);
-                let lordText = '尚未開張';
-                if (stats) {
-                    const ranked = Array.from(stats.players.entries()).sort(([, a], [, b]) => b.net - a.net);
-                    if (ranked[0]) lordText = `${getLatestDisplayName(ranked[0][0])}（${formatSignedScore(ranked[0][1].net)} 分）`;
-                }
+            const featuredCardsHtml = FEATURED_VENUES.map(v => {
                 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + ' ' + v.address)}`;
                 const safeName = v.name.replace(/'/g, "\\'");
+                const aliasBadge = v.alias
+                    ? `<span class="ml-1.5 inline-block text-[10px] bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full font-bold align-middle">簡稱：${v.alias}</span>`
+                    : '';
                 return `
                     <div class="bg-white/85 border border-stone-200/80 rounded-3xl p-5 shadow-lg space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <h4 class="text-sm font-black text-stone-900">${v.name}</h4>
+                                <h4 class="text-sm font-black text-stone-900">${v.name}${aliasBadge}</h4>
                                 <p class="text-xs text-stone-500 mt-0.5">${v.address}</p>
                             </div>
                             <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">${v.hours}</span>
                         </div>
-                        <div class="text-xs text-stone-700 bg-stone-50 border border-stone-200/80 rounded-2xl p-3 space-y-1">
-                            <div>📞 電話：<strong>${v.phone}</strong></div>
-                            <div>👑 現任館主：<strong>${lordText}</strong></div>
-                            <div>🎲 累積場次：<strong>${stats ? stats.games : 0} 場</strong>${stats?.lastDate ? `｜最近：${stats.lastDate}` : ''}</div>
+                        <div class="text-xs text-stone-700 bg-stone-50 border border-stone-200/80 rounded-2xl px-3.5 py-2.5">
+                            📞 電話：<strong>${v.phone}</strong>
                         </div>
                         <div class="flex gap-2">
                             <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold py-2 rounded-xl text-xs transition-all">🗺️ 開啟地圖</a>
@@ -1455,6 +1455,32 @@
                         </div>
                     </div>`;
             }).join('');
+
+            const knownNames = new Set(FEATURED_VENUES.flatMap(v => [v.name, v.alias].filter(Boolean)));
+            const extraLocSet = new Set([
+                ...locationsData,
+                ...games.map(g => String(g.location || '').trim()).filter(Boolean)
+            ]);
+
+            const extraCardsHtml = Array.from(extraLocSet)
+                .filter(loc => loc && !knownNames.has(loc))
+                .map(loc => {
+                    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc + ' 麻將')}`;
+                    const safeName = loc.replace(/'/g, "\\'");
+                    return `
+                        <div class="bg-white/85 border border-stone-200/80 rounded-3xl p-5 shadow-md space-y-3 flex flex-col justify-between">
+                            <div>
+                                <h4 class="text-sm font-black text-stone-900">📍 ${loc}</h4>
+                                <p class="text-[11px] text-stone-400 mt-0.5">來自常用地點／歷史牌局紀錄</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold py-2 rounded-xl text-xs transition-all">🗺️ 搜尋地圖</a>
+                                <button type="button" onclick="applyVenueToGameForm('${safeName}')" class="flex-1 bg-amber-700 hover:bg-amber-800 text-white font-bold py-2 rounded-xl text-xs transition-all">📝 帶入記牌</button>
+                            </div>
+                        </div>`;
+                }).join('');
+
+            cardsGrid.innerHTML = featuredCardsHtml + extraCardsHtml;
         }
 
         function renderStreakWall() {
@@ -2045,7 +2071,7 @@
 
             const locSet = new Set([
                 ...locationsData,
-                ...FEATURED_VENUES.map(v => v.name),
+                ...FEATURED_VENUES.flatMap(v => [v.alias, v.name].filter(Boolean)),
                 ...games.map(item => String(item.location || '').trim()).filter(Boolean)
             ]);
             const sel = document.getElementById('editLocationSelect');
